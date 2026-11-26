@@ -3,7 +3,7 @@
 Drill Studio makes G-code (`.nc`) for a CNC router with a RichAuto controller. Two modes:
 
 - **Drilling** — holes in panel blanks: enter the blank size and the hole layout.
-- **Cutting** *(new in 0.2)* — rectangular parts cut out of a sheet along the contour: sheet, cutter diameter, a table of parts (mm or inches), passes and tabs.
+- **Cutting** — rectangular parts cut out of a sheet along the contour: sheet, cutter diameter, a table of parts (mm or inches), passes and tabs. *New in 0.3:* **nesting** — parts are packed tightly on the sheet, rotated by 90° where allowed; sheet size presets; the machine table size (1300 × 2500 by default) is checked in both modes.
 
 Check the top view, save the file to a USB drive and run it on the machine. English and Russian interface.
 
@@ -13,7 +13,7 @@ Check the top view, save the file to a USB drive and run it on the machine. Engl
 
 ## Download
 
-**[⬇ DrillStudio_0.2_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.2_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
+**[⬇ DrillStudio_0.3_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.3_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
 
 or open **[Releases](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest)** and click the zip under *Assets*.
 
@@ -27,7 +27,8 @@ or open **[Releases](https://github.com/YakushenkoAndrey/drill-studio-download/r
 
 - Switch the language at the top: **EN | RU**; switch the mode with the **Drilling | Cutting** tabs.
 - **Open job…** → `example_5x5.drilljob` (Drilling: 5 blanks, 145 × 1800 × 13 mm, 5 holes each)
-  or `example_mdf_strips.cutjob` (Cutting: 4 strips 1.5″ × 12″ from 16 mm MDF, 1/4″ cutter). The tab switches by itself.
+  or `example_mdf_strips.cutjob` (Cutting: 4 strips 1.5″ × 12″ from 16 mm MDF, 1/4″ cutter)
+  or `example_nesting.cutjob` (Cutting: 32 parts of 4 sizes nested on one sheet). The tab switches by itself.
 - Change the sizes on the left — the view, the checks and the G-code update instantly.
 - **Save to USB drive** writes the `.nc` file for the controller.
 
