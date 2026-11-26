@@ -3,7 +3,7 @@
 Drill Studio makes G-code (`.nc`) for a CNC router with a RichAuto controller. Two modes:
 
 - **Drilling** — holes in panel blanks: enter the blank size and the hole layout.
-- **Cutting** — rectangular parts cut out of a sheet along the contour: sheet, cutter diameter, a table of parts (mm or inches), passes and tabs. *New in 0.3:* **nesting** — parts are packed tightly on the sheet, rotated by 90° where allowed; sheet size presets; the machine table size (1300 × 2500 by default) is checked in both modes.
+- **Cutting** — rectangular parts cut out of a sheet along the contour: sheet, cutter diameter, a table of parts (mm or inches), passes and tabs. **Nesting** packs the parts tightly on the sheet, rotated by 90° where allowed; sheet size presets; the machine table size (1300 × 2500 by default) is checked in both modes. *New in 0.4:* **layout direction** — along the sheet length (a whole offcut strip stays on the right) or across the width (offcut at the top); the offcut size is shown.
 
 Check the top view, save the file to a USB drive and run it on the machine. English and Russian interface.
 
@@ -13,7 +13,7 @@ Check the top view, save the file to a USB drive and run it on the machine. Engl
 
 ## Download
 
-**[⬇ DrillStudio_0.3_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.3_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
+**[⬇ DrillStudio_0.4_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.4_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
 
 or open **[Releases](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest)** and click the zip under *Assets*.
 
