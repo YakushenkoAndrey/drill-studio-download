@@ -1,12 +1,19 @@
 # Drill Studio — download
 
-Drill Studio makes drilling G-code (`.nc`) for a CNC router with a RichAuto controller: enter the blank size and the hole layout, check the table view, save the file to a USB drive and run it on the machine. English and Russian interface.
+Drill Studio makes G-code (`.nc`) for a CNC router with a RichAuto controller. Two modes:
 
-![Drill Studio](screenshot.png)
+- **Drilling** — holes in panel blanks: enter the blank size and the hole layout.
+- **Cutting** *(new in 0.2)* — rectangular parts cut out of a sheet along the contour: sheet, cutter diameter, a table of parts (mm or inches), passes and tabs.
+
+Check the top view, save the file to a USB drive and run it on the machine. English and Russian interface.
+
+![Drill Studio — Drilling](screenshot.png)
+
+![Drill Studio — Cutting](screenshot_cutting.png)
 
 ## Download
 
-**[⬇ DrillStudio_0.1_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.1_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
+**[⬇ DrillStudio_0.2_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.2_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
 
 or open **[Releases](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest)** and click the zip under *Assets*.
 
@@ -18,13 +25,16 @@ or open **[Releases](https://github.com/YakushenkoAndrey/drill-studio-download/r
 
 ## First steps
 
-- Switch the language at the top right: **EN | RU**.
-- **Open job…** → `example_5x5.drilljob` (5 blanks, 145 × 1800 × 13 mm, 5 holes each).
-- Change the sizes on the left — the table view, the checks and the G-code update instantly.
+- Switch the language at the top: **EN | RU**; switch the mode with the **Drilling | Cutting** tabs.
+- **Open job…** → `example_5x5.drilljob` (Drilling: 5 blanks, 145 × 1800 × 13 mm, 5 holes each)
+  or `example_mdf_strips.cutjob` (Cutting: 4 strips 1.5″ × 12″ from 16 mm MDF, 1/4″ cutter). The tab switches by itself.
+- Change the sizes on the left — the view, the checks and the G-code update instantly.
 - **Save to USB drive** writes the `.nc` file for the controller.
 
 ## On the machine
 
-XY zero at the bottom-left corner of blank #1, Z zero on top of the material. For the first run, do a dry run in the air (Z0 30 mm above the material) with a hand on STOP, and check the machine calibration (X, Y, Z) before real drilling.
+- **Drilling:** XY zero at the bottom-left corner of blank #1, Z zero on top of the material.
+- **Cutting:** XY zero at the bottom-left corner of the sheet, Z zero on top of the sheet. The controller may ignore the feed in the file — set **Work Speed** on its start screen to the cutting feed. Cut the tabs with a knife after the job.
+- For the first run of any file, do a dry run in the air (Z0 30 mm above the material) with a hand on STOP, and check the machine calibration (X, Y, Z) before real work.
 
 The G-code uses only `G0`/`G1` and `M3`/`M5`/`M30` — no `G81`/`G83` cycles, no tool changes.
