@@ -2,8 +2,8 @@
 
 Drill Studio makes G-code (`.nc`) for a CNC router with a RichAuto controller. Two modes:
 
-- **Drilling** — holes in panel blanks: enter the blank size and the hole layout.
-- **Cutting** — rectangular parts cut out of a sheet along the contour: sheet, cutter diameter, a table of parts (mm or inches), passes and tabs. **Nesting** packs the parts tightly on the sheet, rotated by 90° where allowed; sheet size presets; the machine table size (1300 × 2500 by default) is checked in both modes. *New in 0.4:* **layout direction** — along the sheet length (a whole offcut strip stays on the right) or across the width (offcut at the top); the offcut size is shown.
+- **Drilling** — holes in panel blanks: enter the blank size and the hole layout. *New in 0.5:* **zero X0 Y0 in the middle of the row** (or its center) — an error in the blank width builds up from the middle both ways and is half as big at the outer blanks.
+- **Cutting** — rectangular parts cut out of a sheet along the contour: sheet, cutter diameter, a table of parts (mm or inches), passes and tabs. **Nesting** packs the parts tightly on the sheet, rotated by 90° where allowed; sheet size presets; the machine table size (1300 × 2500 by default) is checked in both modes. **Layout direction** — along the sheet length (a whole offcut strip stays on the right) or across the width (offcut at the top); the offcut size is shown.
 
 Check the top view, save the file to a USB drive and run it on the machine. English and Russian interface.
 
@@ -13,7 +13,7 @@ Check the top view, save the file to a USB drive and run it on the machine. Engl
 
 ## Download
 
-**[⬇ DrillStudio_0.4_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.4_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
+**[⬇ DrillStudio_0.5_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.5_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
 
 or open **[Releases](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest)** and click the zip under *Assets*.
 
@@ -28,13 +28,14 @@ or open **[Releases](https://github.com/YakushenkoAndrey/drill-studio-download/r
 - Switch the language at the top: **EN | RU**; switch the mode with the **Drilling | Cutting** tabs.
 - **Open job…** → `example_5x5.drilljob` (Drilling: 5 blanks, 145 × 1800 × 13 mm, 5 holes each)
   or `example_mdf_strips.cutjob` (Cutting: 4 strips 1.5″ × 12″ from 16 mm MDF, 1/4″ cutter)
-  or `example_nesting.cutjob` (Cutting: 32 parts of 4 sizes nested on one sheet). The tab switches by itself.
+  or `example_nesting.cutjob` (Cutting: 32 parts of 4 sizes nested on one sheet)
+  or `example_6_blanks_zero_mid.drilljob` (Drilling: 6 blanks 146.7 mm, zero on the joint of #3 and #4). The tab switches by itself.
 - Change the sizes on the left — the view, the checks and the G-code update instantly.
 - **Save to USB drive** writes the `.nc` file for the controller.
 
 ## On the machine
 
-- **Drilling:** XY zero at the bottom-left corner of blank #1, Z zero on top of the material.
+- **Drilling:** XY zero at the bottom-left corner of blank #1 (or in the middle / center of the row — the instruction under the view says where), Z zero on top of the material.
 - **Cutting:** XY zero at the bottom-left corner of the sheet, Z zero on top of the sheet. The controller may ignore the feed in the file — set **Work Speed** on its start screen to the cutting feed. Cut the tabs with a knife after the job.
 - For the first run of any file, do a dry run in the air (Z0 30 mm above the material) with a hand on STOP, and check the machine calibration (X, Y, Z) before real work.
 
