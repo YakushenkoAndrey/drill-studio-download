@@ -2,18 +2,20 @@
 
 Drill Studio makes G-code (`.nc`) for a CNC router with a RichAuto controller. Two modes:
 
-- **Drilling** — holes in panel blanks: enter the blank size and the hole layout. *New in 0.5:* **zero X0 Y0 in the middle of the row** (or its center) — an error in the blank width builds up from the middle both ways and is half as big at the outer blanks.
+- **Drilling** — holes in panel blanks: enter the blank size and the hole layout. **Zero X0 Y0 in the middle of the row** (or its center) — an error in the blank width builds up from the middle both ways and is half as big at the outer blanks.
 - **Cutting** — rectangular parts cut out of a sheet along the contour: sheet, cutter diameter, a table of parts (mm or inches), passes and tabs. **Nesting** packs the parts tightly on the sheet, rotated by 90° where allowed; sheet size presets; the machine table size (1300 × 2500 by default) is checked in both modes. **Layout direction** — along the sheet length (a whole offcut strip stays on the right) or across the width (offcut at the top); the offcut size is shown.
 
-Check the top view, save the file to a USB drive and run it on the machine. English and Russian interface.
+Check the top view, *new in 0.6:* **simulate** the job on it (play / pause, rewind, speed ×0.5 … ×500 — the tool moves along the G-code, drilled holes and cut contours turn red), save the file to a USB drive and run it on the machine. English and Russian interface.
 
 ![Drill Studio — Drilling](screenshot.png)
 
 ![Drill Studio — Cutting](screenshot_cutting.png)
 
+![Drill Studio — Simulation](screenshot_simulation.png)
+
 ## Download
 
-**[⬇ DrillStudio_0.5_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.5_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
+**[⬇ DrillStudio_0.6_Windows.zip](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest/download/DrillStudio_0.6_Windows.zip)** (46 MB, Windows 10/11, 64-bit)
 
 or open **[Releases](https://github.com/YakushenkoAndrey/drill-studio-download/releases/latest)** and click the zip under *Assets*.
 
